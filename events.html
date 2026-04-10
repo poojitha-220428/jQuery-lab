@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All jQuery Events</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        #box {
+            width: 150px;
+            height: 150px;
+            background: gray;
+            margin: 20px auto;
+            line-height: 150px;
+            color: white;
+        }
+
+        input, select, button {
+            margin: 8px;
+            padding: 8px;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+<h2>jQuery Events Full Demo</h2>
+
+<!-- Mouse Events -->
+<button id="clickBtn">Click</button>
+<button id="dblBtn">Double Click</button>
+
+<div id="box">Mouse Area</div>
+
+<!-- Keyboard Events -->
+<input type="text" id="inputBox" placeholder="Type here">
+
+<!-- Form Events -->
+<form id="form">
+    <input type="text" id="name" placeholder="Enter Name">
+    
+    <select id="course">
+        <option value="">Select Course</option>
+        <option>B.Tech</option>
+        <option>MBA</option>
+        <option>MCA</option>
+    </select>
+
+    <br>
+    <button type="submit">Submit</button>
+</form>
+
+<p id="output">Event Output will appear here</p>
+
+<script>
+$(document).ready(function(){
+
+    // ======================
+    // MOUSE EVENTS
+    // ======================
+
+    $("#clickBtn").click(function(){
+        $("#output").text("click() event triggered");
+    });
+
+    $("#dblBtn").dblclick(function(){
+        $("#output").text("dblclick() event triggered");
+    });
+
+    $("#box").mouseenter(function(){
+        $(this).css("background","green");
+        $("#output").text("mouseenter() triggered");
+    });
+
+    $("#box").mouseleave(function(){
+        $(this).css("background","gray");
+        $("#output").text("mouseleave() triggered");
+    });
+
+    $("#box").hover(
+        function(){ $("#output").text("hover IN"); },
+        function(){ $("#output").text("hover OUT"); }
+    );
+
+    $("#box").mousedown(function(){
+        $("#output").text("mousedown() triggered");
+    });
+
+    $("#box").mouseup(function(){
+        $("#output").text("mouseup() triggered");
+    });
+
+
+    // ======================
+    // KEYBOARD EVENTS
+    // ======================
+
+    $("#inputBox").keypress(function(){
+        $("#output").text("keypress() triggered");
+    });
+
+    $("#inputBox").keydown(function(){
+        $("#output").text("keydown() triggered");
+    });
+
+    $("#inputBox").keyup(function(){
+        $("#output").text("keyup() - Current Value: " + $(this).val());
+    });
+
+
+    // ======================
+    // FORM EVENTS
+    // ======================
+
+    $("#name").focus(function(){
+        $(this).css("background","lightyellow");
+        $("#output").text("focus() on input");
+    });
+
+    $("#name").blur(function(){
+        $(this).css("background","white");
+        $("#output").text("blur() from input");
+    });
+
+    $("#course").change(function(){
+        $("#output").text("change() selected: " + $(this).val());
+    });
+
+    $("#form").submit(function(e){
+        e.preventDefault();
+        $("#output").text("submit() - Name: " + $("#name").val());
+    });
+
+});
+</script>
+
+</body>
+</html>

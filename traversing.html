@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Traversing</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .container {
+            border: 2px solid black;
+            padding: 15px;
+            margin: 10px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            padding: 5px;
+            margin: 3px;
+            border: 1px solid gray;
+        }
+
+        .highlight {
+            background: yellow;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>DOM Traversing Methods</h2>
+
+<div class="container" id="grandparent">
+    Grandparent
+    <div class="container" id="parent">
+        Parent
+        <ul id="list">
+            <li>Item 1</li>
+            <li class="active">Item 2</li>
+            <li>Item 3</li>
+            <li class="special">Item 4</li>
+        </ul>
+    </div>
+</div>
+
+<!-- BUTTONS -->
+
+<h3>Parent Traversal</h3>
+<button id="parentBtn">parent()</button>
+<button id="parentsBtn">parents()</button>
+<button id="parentsUntilBtn">parentsUntil()</button>
+
+<h3>Children Traversal</h3>
+<button id="childrenBtn">children()</button>
+<button id="findBtn">find()</button>
+
+<h3>Sibling Traversal</h3>
+<button id="siblingsBtn">siblings()</button>
+<button id="nextBtn">next()</button>
+<button id="nextAllBtn">nextAll()</button>
+<button id="nextUntilBtn">nextUntil()</button>
+<button id="prevBtn">prev()</button>
+<button id="prevAllBtn">prevAll()</button>
+<button id="prevUntilBtn">prevUntil()</button>
+
+<h3>Filtering Methods</h3>
+<button id="firstBtn">first()</button>
+<button id="lastBtn">last()</button>
+<button id="eqBtn">eq(2)</button>
+<button id="filterBtn">filter(.special)</button>
+<button id="notBtn">not(.active)</button>
+
+<br><br>
+<button id="reset">Reset</button>
+
+<script>
+$(document).ready(function(){
+
+    function clear(){
+        $("*").removeClass("highlight");
+    }
+
+    // ======================
+    // PARENT TRAVERSAL
+    // ======================
+    $("#parentBtn").click(function(){
+        clear();
+        $(".active").parent().addClass("highlight");
+    });
+
+    $("#parentsBtn").click(function(){
+        clear();
+        $(".active").parents().addClass("highlight");
+    });
+
+    $("#parentsUntilBtn").click(function(){
+        clear();
+        $(".active").parentsUntil("#grandparent").addClass("highlight");
+    });
+
+    // ======================
+    // CHILDREN TRAVERSAL
+    // ======================
+    $("#childrenBtn").click(function(){
+        clear();
+        $("#parent").children().addClass("highlight");
+    });
+
+    $("#findBtn").click(function(){
+        clear();
+        $("#parent").find("li").addClass("highlight");
+    });
+
+    // ======================
+    // SIBLING TRAVERSAL
+    // ======================
+    $("#siblingsBtn").click(function(){
+        clear();
+        $(".active").siblings().addClass("highlight");
+    });
+
+    $("#nextBtn").click(function(){
+        clear();
+        $(".active").next().addClass("highlight");
+    });
+
+    $("#nextAllBtn").click(function(){
+        clear();
+        $(".active").nextAll().addClass("highlight");
+    });
+
+    $("#nextUntilBtn").click(function(){
+        clear();
+        $(".active").nextUntil(".special").addClass("highlight");
+    });
+
+    $("#prevBtn").click(function(){
+        clear();
+        $(".active").prev().addClass("highlight");
+    });
+
+    $("#prevAllBtn").click(function(){
+        clear();
+        $(".active").prevAll().addClass("highlight");
+    });
+
+    $("#prevUntilBtn").click(function(){
+        clear();
+        $(".active").prevUntil(":first").addClass("highlight");
+    });
+
+    // ======================
+    // FILTERING METHODS
+    // ======================
+    $("#firstBtn").click(function(){
+        clear();
+        $("li").first().addClass("highlight");
+    });
+
+    $("#lastBtn").click(function(){
+        clear();
+        $("li").last().addClass("highlight");
+    });
+
+    $("#eqBtn").click(function(){
+        clear();
+        $("li").eq(2).addClass("highlight");
+    });
+
+    $("#filterBtn").click(function(){
+        clear();
+        $("li").filter(".special").addClass("highlight");
+    });
+
+    $("#notBtn").click(function(){
+        clear();
+        $("li").not(".active").addClass("highlight");
+    });
+
+    // RESET
+    $("#reset").click(function(){
+        clear();
+    });
+
+});
+</script>
+
+</body>
+</html>

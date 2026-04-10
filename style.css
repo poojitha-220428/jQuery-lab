@@ -1,0 +1,10 @@
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+.highlight {
+    color: white;
+    background-color: green;
+    padding: 10px;
+}

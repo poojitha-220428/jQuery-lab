@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Selectors - Advanced</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .box {
+            border: 1px solid black;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2 id="title">jQuery Selectors Demo</h2>
+
+<div class="box">
+    <p class="para">Paragraph 1</p>
+    <p class="para">Paragraph 2</p>
+    <p class="para special">Paragraph 3</p>
+</div>
+
+<div class="box">
+    <p>Another Paragraph</p>
+    <span>Span Text</span>
+</div>
+
+<input type="text" id="input1" placeholder="Type something">
+<input type="text" class="inputClass" placeholder="Another input">
+
+<br><br>
+
+<!-- Buttons -->
+<button id="basicBtn">Basic Selectors</button>
+<button id="filterBtn">Filter Selectors</button>
+<button id="hierarchyBtn">Hierarchy Selectors</button>
+<button id="attributeBtn">Attribute Selectors</button>
+<button id="resetBtn">Reset</button>
+
+<script>
+$(document).ready(function(){
+
+    // BASIC SELECTORS
+    $("#basicBtn").click(function(){
+        $("p").css("color","blue"); // element
+        $("#title").css("background","yellow"); // id
+        $(".para").css("fontWeight","bold"); // class
+    });
+
+    // FILTER SELECTORS
+    $("#filterBtn").click(function(){
+        $(".para:first").css("color","red");
+        $(".para:last").css("color","green");
+        $(".para:eq(1)").css("background","pink");
+        $(".para:odd").hide();
+    });
+
+    // HIERARCHY SELECTORS
+    $("#hierarchyBtn").click(function(){
+        $(".box p").css("border","2px solid red"); // parent child
+        $(".box > p").css("background","lightblue"); // direct child
+    });
+
+    // ATTRIBUTE SELECTORS
+    $("#attributeBtn").click(function(){
+        $("input[id='input1']").val("Selected by ID attribute");
+        $("input[class='inputClass']").css("background","lightgreen");
+    });
+
+    // RESET
+    $("#resetBtn").click(function(){
+        $("p").css({
+            "color":"",
+            "background":"",
+            "border":"",
+            "display":"block",
+            "fontWeight":""
+        });
+        $("input").val("").css("background","");
+        $("#title").css("background","");
+    });
+
+});
+</script>
+
+</body>
+</html>

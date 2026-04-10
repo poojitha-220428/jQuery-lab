@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Style Manipulation</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        #text {
+            font-size: 20px;
+            margin: 20px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px;
+        }
+
+        .highlight {
+            color: white;
+            background: green;
+            padding: 10px;
+        }
+
+        .big {
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>jQuery Style Manipulation</h2>
+
+<p id="text">Hello World</p>
+
+<!-- Buttons -->
+<button id="cssBtn">Change CSS</button>
+<button id="addBtn">Add Class</button>
+<button id="removeBtn">Remove Class</button>
+<button id="toggleBtn">Toggle Class</button>
+<button id="checkBtn">Check Class</button>
+<button id="resetBtn">Reset</button>
+
+<p id="output"></p>
+
+<script>
+$(document).ready(function(){
+
+    // css()
+    $("#cssBtn").click(function(){
+        $("#text").css({
+            "color": "blue",
+            "background": "lightyellow",
+            "border": "2px solid black"
+        });
+    });
+
+    // addClass()
+    $("#addBtn").click(function(){
+        $("#text").addClass("highlight big");
+    });
+
+    // removeClass()
+    $("#removeBtn").click(function(){
+        $("#text").removeClass("highlight big");
+    });
+
+    // toggleClass()
+    $("#toggleBtn").click(function(){
+        $("#text").toggleClass("highlight");
+    });
+
+    // hasClass()
+    $("#checkBtn").click(function(){
+        if($("#text").hasClass("highlight")){
+            $("#output").text("Text HAS highlight class");
+        } else {
+            $("#output").text("Text does NOT have highlight class");
+        }
+    });
+
+    // reset
+    $("#resetBtn").click(function(){
+        $("#text").removeClass("highlight big").css({
+            "color":"",
+            "background":"",
+            "border":"",
+            "fontSize":""
+        });
+        $("#output").text("");
+    });
+
+});
+</script>
+
+</body>
+</html>
